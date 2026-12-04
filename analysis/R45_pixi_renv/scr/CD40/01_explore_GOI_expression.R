@@ -1,7 +1,6 @@
 # AIM ---------------------------------------------------------------------
 # check the expression of CD40 and CD40LG in the different dataset available
 
-
 # libraries ---------------------------------------------------------------
 library(Seurat)
 library(tidyverse)
@@ -17,11 +16,11 @@ DimPlot(brain,label = T,raster = T,group.by = "origin")
 DimPlot(brain,label = T,raster = T,group.by = "pathology_class")
 
 # read in the shafflick CSF dataset and its new annotation (from label transfer)
-shafflick_CSF <- readRDS("../data/data/schafflick_csf_harmony_by_patho.rds")
+shafflick_CSF <- readRDS("../../data/data/schafflick_csf_harmony_by_patho.rds")
 DimPlot(shafflick_CSF,reduction = "umap",label = T)
 
 # pull the meta with the cell type annotation
-meta_shafflick_CSF <- read_tsv("../data/out/table/schafflick_csf_metaAzimuth.tsv") %>%
+meta_shafflick_CSF <- read_tsv("../../data/out/table/schafflick_csf_metaAzimuth.tsv") %>%
   mutate(robust_score_celltype.l1 = case_when(predicted.celltype.l1.score>0.70&mapping.score>0.70~predicted.celltype.l1,
                                               T~"uncertain"),
          robust_score_celltype.l2 = case_when(predicted.celltype.l2.score>0.70&mapping.score>0.70~predicted.celltype.l2,
@@ -45,11 +44,11 @@ DimPlot(shafflick_CSF,reduction = "umap",label = T,group.by = "seurat_clusters")
 
 
 # read in the shafflick CSF dataset and its new annotation (from label transfer)
-shafflick_BLOOD <- readRDS("../data/data/schafflick_blood_harmony_by_origident.rds")
+shafflick_BLOOD <- readRDS("../../data/data/schafflick_blood_harmony_by_origident.rds")
 DimPlot(shafflick_BLOOD,reduction = "umap",label = T)
 
 # pull the meta with the cell type annotation
-meta_shafflick_BLOOD <- read_tsv("../data/out/table/schafflick_blood_metaAzimuth.tsv") %>%
+meta_shafflick_BLOOD <- read_tsv("../../data/out/table/schafflick_blood_metaAzimuth.tsv") %>%
   mutate(robust_score_celltype.l1 = case_when(predicted.celltype.l1.score>0.70&mapping.score>0.70~predicted.celltype.l1,
                                               T~"uncertain"),
          robust_score_celltype.l2 = case_when(predicted.celltype.l2.score>0.70&mapping.score>0.70~predicted.celltype.l2,
@@ -157,6 +156,7 @@ df_avg_brain |>
         panel.border = element_rect(colour = "black", fill = NA))+
   facet_wrap(~gene,scales = "free")+
   scale_y_continuous(trans = "log1p")
+ggsave("../../out/R45_pixi_renv/plot/01_boxplot_avgExp_CD40_brain_celltype.pdf",width = 8,height = 4)
 
 # add splitting by condition
 df_avg_brain |>
@@ -172,6 +172,7 @@ df_avg_brain |>
         panel.border = element_rect(colour = "black", fill = NA))+
   facet_grid(expertAnno.l1~gene,scales = "free")+
   scale_y_continuous(trans = "log1p")
+ggsave("../../out/R45_pixi_renv/plot/01_boxplot_avgExp_CD40_brain_pathology.pdf",width = 6,height = 14)
 
 # CSF
 # plot the average expresison by cell annotation
@@ -188,6 +189,7 @@ df_avg_CSF |>
         panel.border = element_rect(colour = "black", fill = NA))+
   facet_wrap(~gene,scales = "free")+
   scale_y_continuous(trans = "log1p")
+ggsave("../../out/R45_pixi_renv/plot/01_boxplot_avgExp_CD40_CSF_celltype.pdf",width = 8,height = 4)
 
 # add splitting by condition
 df_avg_CSF |>
@@ -203,6 +205,7 @@ df_avg_CSF |>
         panel.border = element_rect(colour = "black", fill = NA))+
   facet_grid(expertAnno.l1~gene,scales = "free")+
   scale_y_continuous(trans = "log1p")
+ggsave("../../out/R45_pixi_renv/plot/01_boxplot_avgExp_CD40_CSF_pathology.pdf",width = 5,height = 12)
 
 # BLOOD
 # plot the average expresison by cell annotation
@@ -219,6 +222,7 @@ df_avg_BLOOD |>
         panel.border = element_rect(colour = "black", fill = NA))+
   facet_wrap(~gene,scales = "free")+
   scale_y_continuous(trans = "log1p")
+ggsave("../../out/R45_pixi_renv/plot/01_boxplot_avgExp_CD40_BLOOD_celltype.pdf",width = 8,height = 4)
 
 # add splitting by condition
 df_avg_BLOOD |>
@@ -234,3 +238,4 @@ df_avg_BLOOD |>
         panel.border = element_rect(colour = "black", fill = NA))+
   facet_grid(expertAnno.l1~gene,scales = "free")+
   scale_y_continuous(trans = "log1p")
+ggsave("../../out/R45_pixi_renv/plot/01_boxplot_avgExp_CD40_BLOOD_pathology.pdf",width = 5,height = 12)

@@ -1,5 +1,5 @@
 # AIM ---------------------------------------------------------------------
-# explore the expression of FTL in the shafflick blood dataset
+# explore the expression of FTL in the shafflick CSF dataset
 
 # libraries ---------------------------------------------------------------
 library(Seurat)
@@ -15,24 +15,24 @@ library(Nebulosa)
 # library(viridis)
 
 # read in the dataset -----------------------------------------------------
-# data.combined <- readRDS("../data/data/schafflick_blood_harmony_by_origident.rds")
+# data.combined <- readRDS("../../data/data/schafflick_csf_harmony_by_patho.rds")
 # DimPlot(data.combined,label = T,raster = T,group.by = "seurat_clusters")
-# ggsave("../out/plot/013_UMAP_shafflick_blood_cluster.pdf",width = 5,height = 4)
-
+# ggsave("../../out/R45_pixi_renv/plot/013_UMAP_shafflick_csf_cluster.pdf",width = 5,height = 4)
+# 
 # data.combined@meta.data
-
-# load the label transfer annotation done over the classical PBMC dataset
-# meta_data.combined <- read_tsv("../data/data/schafflick_blood_metaAzimuth.tsv")
+# 
+# # load the label transfer annotation done over the classical PBMC dataset
+# meta_data.combined <- read_tsv("../../data/data/schafflick_csf_metaAzimuth.tsv")
 
 # wrangling ---------------------------------------------------------------
-# pull the sample id from the barcode information and add it as metadata
+# # pull the sample id from the barcode information and add it as metadata
 # data.combined$sample_id <- data.combined@meta.data %>%
 #   rownames_to_column("barcode") %>%
-#   mutate(barcode = str_remove(barcode,pattern = "blood_ms_|blood_ctrl_")) %>%
+#   mutate(barcode = str_remove(barcode,pattern = "csf_ms_|csf_ctrl_")) %>%
 #   separate(barcode,into = c("sample_id","barcode_id"),sep = "_") %>%
 #   pull(sample_id)
-
-# Identify the most likely assignment for each seurat cluster. this comes from Azimuth on the sc PBMC dataset.
+# 
+# # Identify the most likely assignment for each seurat cluster. this comes from Azimuth on the sc PBMC dataset.
 # prop_table_seurat_clusters <- meta_data.combined %>%
 #   group_by(seurat_clusters,predicted.celltype.l1) %>%
 #   summarise(n = n()) %>%
@@ -42,30 +42,32 @@ library(Nebulosa)
 #   pivot_wider(names_from = seurat_clusters,values_from = prop,values_fill=0) %>%
 #   column_to_rownames("predicted.celltype.l1") %>% 
 #   as.matrix()
-
-# pdf("../out/plot/013_heatmap_shafflick_blood_celltype.l1.pdf",height = 3,width = 4)
+# 
+# pdf("../../out/R45_pixi_renv/plot/013_heatmap_shafflick_csf_celltype.l1.pdf",height = 3,width = 4)
 # Heatmap(prop_table_seurat_clusters,
 #         name = "prop", 
 #         column_title = "celltype.l1",
 #         cluster_rows = T,cluster_columns = T,col = viridis::turbo(10))
 # dev.off()
-
-# based on this classification, add the assigned cell classification to the main object.
+# 
+# # based on this classification, add the assigned cell classification to the main object.
 # data.combined$cell_id.l1 <- data.combined@meta.data %>%
-#   mutate(cell_id.l1 = case_when(seurat_clusters %in% c(1,9)~"MONO",
-#                                 seurat_clusters %in% c(6,14)~"B",
-#                                 seurat_clusters %in% c(0,3,4,7,10)~"CD4 T",
-#                                 seurat_clusters %in% c(11,13)~"DC",
-#                                 seurat_clusters %in% c(8,12)~"other",
-#                                 seurat_clusters %in% c(5)~"NK",
-#                                 seurat_clusters %in% c(2)~"CD8 T")) %>%
+#   mutate(cell_id.l1 = case_when(seurat_clusters %in% c(10,5,9)~"MONO",
+#                                 seurat_clusters %in% c(8,11)~"B",
+#                                 seurat_clusters %in% c(0,2)~"CD4 T",
+#                                 seurat_clusters %in% c(3)~"CD4 T clu3",
+#                                 seurat_clusters %in% c(6,12)~"DC",
+#                                 # seurat_clusters %in% c(8,12)~"other",
+#                                 seurat_clusters %in% c(7)~"NK",
+#                                 seurat_clusters %in% c(1)~"CD8 T clu1",
+#                                 seurat_clusters %in% c(4)~"CD8 T clu4")) %>%
 #   pull(cell_id.l1)
-
-# confirm the annotation
+# 
+# # confirm the annotation
 # DimPlot(data.combined,group.by = "cell_id.l1",raster=T,label=T)
-# ggsave("../out/plot/013_UMAP_shafflick_blood_celltype.l1.pdf",width = 5,height = 4)
-
-# confirm the annotaiton using a dotplot and a panel of known markers
+# ggsave("../../out/R45_pixi_renv/plot/013_UMAP_shafflick_csf_celltype.l1.pdf",width = 6,height = 5)
+# 
+# # confirm the annotaiton using a dotplot and a panel of known markers
 # shortlist_features_list <- list(
 #   "CD4 T" = c("CD4", "IL7R", "CCR7", "CD3E", "TRAC"),
 #   "CD8 T" = c("CD8A", "CD8B", "GZMB", "GZMH", "PRF1"),
@@ -74,29 +76,29 @@ library(Nebulosa)
 #   "NK" = c("GNLY", "NKG7", "KLRD1", "FCGR3A", "NCAM1"),
 #   "DC" = c("ITGAX", "LILRA4", "FCER1A", "CLEC9A", "HLA-DPB1")
 # )
-
-# define the ident
+# 
+# # define the ident
 # Idents(data.combined) <- "cell_id.l1"
-
-# make the plot
+# 
+# # make the plot
 # test_long <- DotPlot(data.combined,
 #                      features = unique(unlist(shortlist_features_list)),
 #                      dot.scale = 8,cluster.idents = T)+
 #   theme(axis.text.x = element_text(angle = 90,hjust = 1,vjust = 0.5))
-
-# build the reference to allow for multiple time the same gene
+# 
+# # build the reference to allow for multiple time the same gene
 # ref_tab <- test_long$data
-
-# option 1 costume plot
+# 
+# # option 1 costume plot
 # test <- lapply(shortlist_features_list, function(x){
 #   ref_tab %>% 
 #     filter(features.plot %in% x)
 # }) %>% 
 #   bind_rows(.id = "feature.groups")
-
+# 
 # test %>% 
-#   filter(id %in% c("B","CD4 T","CD8 T","DC","MONO","NK","other")) %>%
-#   mutate(id = factor(id, levels = c("B","CD4 T","CD8 T","DC","MONO","NK","other"))) %>% 
+#   filter(id %in% c("B","CD4 T","CD4 T clu3","CD8 T","CD8 T clu1","CD8 T clu4","DC","MONO","NK","other")) %>%
+#   mutate(id = factor(id, levels = c("B","CD4 T","CD4 T clu3","CD8 T","CD8 T clu1","CD8 T clu4","DC","MONO","NK","other"))) %>% 
 #   # mutate(id = fct_rev(id)) %>% 
 #   ggplot(aes(x=features.plot,y=id))+
 #   geom_point(aes(col=avg.exp.scaled,size=pct.exp),alpha=0.7)+
@@ -107,12 +109,12 @@ library(Nebulosa)
 #   scale_color_gradient(low = "gray",high = "blue")+
 #   # scale_color_viridis_c(option = "turbo")+
 #   scale_size_continuous(range = c(0.1, 10))
-
-# ggsave("../out/plot/013_dotplot_shafflick_blood_celltype.l1.pdf",width = 10,height = 4)
+# 
+# ggsave("../../out/R45_pixi_renv/plot/013_dotplot_shafflick_csf_celltype.l1.pdf",width = 10,height = 4)
 
 # save the object with full annotation
-# saveRDS(data.combined,"../out/object/013_schafflick_blood_full.rds")
-data.combined <- readRDS("../out/object/013_schafflick_blood_full.rds")
+# saveRDS(data.combined,"../../out/R45_pixi_renv/object/013_schafflick_csf_full.rds")
+data.combined <- readRDS("../../out/R45_pixi_renv/object/013_schafflick_csf_full.rds")
 
 # explore gene expression -------------------------------------------------
 
@@ -133,8 +135,8 @@ GOI <- c("FTL","TSPO")
 meta <- data.combined@meta.data %>%
   rownames_to_column(var = "barcodes")
 
-# extract the expression value
-df_exp <- FetchData(data.combined, vars = GOI,slot = "data") |> 
+# extrac the expression value
+df_exp <- FetchData(data.combined, vars = GOI,layer = "data") |> 
   rownames_to_column("barcodes") |> 
   pivot_longer(names_to = "gene",values_to = "exp",-barcodes) |> 
   # try to min/max normalize the count varaible per gene in order to rescale the difference in terms of expression
@@ -336,7 +338,7 @@ df_avg <- average_GOI$RNA %>%
   mutate(gene = GOI) |> 
   pivot_longer(names_to = "group",values_to = "avg_exp",-gene) %>%
   # filter(!str_detect(group,pattern="doublet|unassigned")) |> 
-  mutate(pathology = str_extract(group,pattern = c("blood.ctrl|blood.MS"))) |> 
+  mutate(pathology = str_extract(group,pattern = c("CSF.CTRL|CSF.MS"))) |> 
   mutate(donor = str_extract(group,pattern = c("P\\w+|MS\\w+"))) |> 
   mutate(cell_id.l1 = str_extract(group,pattern = c("B|CD4.T|CD8.T|DC|MONO|NK|other")))
 
@@ -357,7 +359,7 @@ df_avg |>
 
 # save the table of expression
 df_avg %>%
-  write_tsv("../out/table/013_avg_exp_FTL_shafflick_blood.tsv")
+  write_tsv("../../out/R45_pixi_renv/table/013_avg_exp_FTL_shafflick_CSF.tsv")
 
 # do the same as above but split by condition
 df_avg |>

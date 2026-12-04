@@ -15,6 +15,3 @@ showDatabaseCategory(CellChatDB)
 CellChatDB$interaction %>%
   filter(receptor %in% c("CD40")) %>%
   as.list()
-
-
-

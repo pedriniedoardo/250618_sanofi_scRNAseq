@@ -2,6 +2,7 @@
 out/
 data/
 .Rproj.user/
+.vscode/
 
 # files
 .Rhistory

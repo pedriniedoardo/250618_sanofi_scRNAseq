@@ -20,11 +20,11 @@ library(SeuratWrappers)
 
 # produce the table for the different runs --------------------------------
 # # read in the shafflick Blood dataset
-# scobj_BLOOD <- readRDS("../out/object/013_schafflick_blood_full.rds")
+# scobj_BLOOD <- readRDS("../../out/R45_pixi_renv/object/013_schafflick_blood_full.rds")
 # DimPlot(scobj_BLOOD,raster = T,group.by = "cell_id.l1",label = T)
 # 
 # # read in the CSF dataset
-# scobj_CSF <- readRDS("../out/object/013_schafflick_csf_full.rds")
+# scobj_CSF <- readRDS("../../out/R45_pixi_renv/object/013_schafflick_csf_full.rds")
 # DimPlot(scobj_CSF,raster = T,group.by = "cell_id.l1",label = T)
 # 
 # # read in the full brain dataset
@@ -98,10 +98,10 @@ library(SeuratWrappers)
 #   separate(sample,into = c("dataset","cell_id"),sep="_",remove = F)
 
 # save the metadata and the full matrix
-# saveRDS(counts_full,"../out/object/015_count_full.rds")
-# saveRDS(meta_full,"../out/object/015_meta_full.rds")
-counts_full <- readRDS("../out/object/015_count_full.rds")
-meta_full <- readRDS("../out/object/015_meta_full.rds")
+# saveRDS(counts_full,"../../out/R45_pixi_renv/object/015_count_full.rds")
+# saveRDS(meta_full,"../../out/R45_pixi_renv/object/015_meta_full.rds")
+counts_full <- readRDS("../../out/R45_pixi_renv/object/015_count_full.rds")
+meta_full <- readRDS("../../out/R45_pixi_renv/object/015_meta_full.rds")
 
 # buld the DESeq2 object --------------------------------------------------
 # # build the model, I am not really using it.
@@ -110,8 +110,8 @@ meta_full <- readRDS("../out/object/015_meta_full.rds")
 # colnames(design_full)[1] <- c("intercept")
 
 # save the disign
-# saveRDS(design_full,"../out/object/015_design_full.rds")
-design_full <- readRDS("../out/object/015_design_full.rds")
+# saveRDS(design_full,"../../out/R45_pixi_renv/object/015_design_full.rds")
+design_full <- readRDS("../../out/R45_pixi_renv/object/015_design_full.rds")
 
 # Create DESeq2 object   
 # dds <- DESeqDataSetFromMatrix(countData = counts_full,
@@ -132,17 +132,17 @@ design_full <- readRDS("../out/object/015_design_full.rds")
 # vst_filter <- vst(dds_filter, blind = T)
 
 # save the objecs
-# saveRDS(dds_filter,"../out/object/015_dds_filter.rds")
-# saveRDS(dds,"../out/object/015_dds.rds")
+# saveRDS(dds_filter,"../../out/R45_pixi_renv/object/015_dds_filter.rds")
+# saveRDS(dds,"../../out/R45_pixi_renv/object/015_dds.rds")
 # 
-# saveRDS(vst_filter,"../out/object/015_vst_filter.rds")
-# saveRDS(vst_unfiltered,"../out/object/015_vst_unfiltered.rds")
+# saveRDS(vst_filter,"../../out/R45_pixi_renv/object/015_vst_filter.rds")
+# saveRDS(vst_unfiltered,"../../out/R45_pixi_renv/object/015_vst_unfiltered.rds")
 
-dds_filter <- readRDS("../out/object/015_dds_filter.rds")
-dds <- readRDS("../out/object/015_dds.rds")
+dds_filter <- readRDS("../../out/R45_pixi_renv/object/015_dds_filter.rds")
+dds <- readRDS("../../out/R45_pixi_renv/object/015_dds.rds")
 
-vst_filter <- readRDS("../out/object/015_vst_filter.rds")
-vst_unfiltered <- readRDS("../out/object/015_vst_unfiltered.rds")
+vst_filter <- readRDS("../../out/R45_pixi_renv/object/015_vst_filter.rds")
+vst_unfiltered <- readRDS("../../out/R45_pixi_renv/object/015_vst_unfiltered.rds")
 
 # explore the expression of GOIs ------------------------------------------
 # define the GOIs
@@ -200,7 +200,7 @@ df_counts_long <- left_join(count_norm,count_raw,by = c("gene","sample")) %>%
   ungroup()
 
 # save the table for quicker exploration
-write_tsv(df_counts_long,"../out/table/015_df_counts_long_Michele.tsv")
+write_tsv(df_counts_long,"../../out/R45_pixi_renv/table/015_df_counts_long_Michele.tsv")
 
 # confirm the scaling direction
 df_counts_long %>%
@@ -216,7 +216,7 @@ df_counts_long %>%
   theme_bw() +
   theme(strip.background =element_blank(),
         axis.text.x = element_text(angle = 90,hjust = 1))
-ggsave("../out/plot/015_scatter_expression_normCount_Michele.pdf",width = 9,height = 6)
+ggsave("../../out/R45_pixi_renv/plot/015_scatter_expression_normCount_Michele.pdf",width = 9,height = 6)
 
 # plot CPM
 df_counts_long %>%
@@ -227,7 +227,7 @@ df_counts_long %>%
   theme_bw() +
   theme(strip.background =element_blank(),
         axis.text.x = element_text(angle = 90,hjust = 1))
-ggsave("../out/plot/015_scatter_expression_CPM_Michele.pdf",width = 9,height = 6)
+ggsave("../../out/R45_pixi_renv/plot/015_scatter_expression_CPM_Michele.pdf",width = 9,height = 6)
 
 # plot the data as an heatmap
 df_counts_long %>%
@@ -248,7 +248,7 @@ df_counts_long %>%
                        oob = scales::squish,
                        name = 'norm exp z-scaled\n within genes') +
   theme(plot.margin = margin(1.5, 0.5, 0.5, 0.5, "cm"))
-ggsave("../out/plot/015_heatmap_expression_Michele.pdf",width = 8,height = 4)
+ggsave("../../out/R45_pixi_renv/plot/015_heatmap_expression_Michele.pdf",width = 8,height = 4)
 
 # try tailor the plot to match the sytle requested
 df_counts_long %>%
@@ -274,7 +274,7 @@ df_counts_long %>%
                        oob = scales::squish,
                        name = 'norm exp z-scaled\nwithin genes') +
   theme(plot.margin = margin(1.5, 0.5, 0.5, 0.5, "cm"))
-ggsave("../out/plot/015_heatmap_expression_Michele02.pdf",width = 5,height = 8)
+ggsave("../../out/R45_pixi_renv/plot/015_heatmap_expression_Michele02.pdf",width = 5,height = 8)
 
 # plot with complexheatmap
 mat <- assay(vst_unfiltered)[rownames(vst_unfiltered) %in% GOI, ]
@@ -318,7 +318,7 @@ ht2 <- Heatmap(mat2,
 # row_split = rep(c(1,2,3,4),c(2,3,4,7)))
 
 # draw(ht2,heatmap_legend_side = "left")
-pdf("../out/plot/015_heatmap_expression_complexHeatmap_Michele.pdf",width = 8,height = 4)
+pdf("../../out/R45_pixi_renv/plot/015_heatmap_expression_complexHeatmap_Michele.pdf",width = 8,height = 4)
 draw(ht2,heatmap_legend_side = "left",annotation_legend_side = "left",padding = unit(c(2, 2, 10, 40), "mm"))
 dev.off()
 
@@ -331,8 +331,8 @@ dev.off()
 # assay(vst_unfilter_batch) <- mat_testBatch
 
 # save the object after batch correction
-# saveRDS(vst_unfilter_batch,"../out/object/015_vst_unfiltered_batch.rds")
-vst_unfilter_batch <- readRDS("../out/object/015_vst_unfiltered_batch.rds")
+# saveRDS(vst_unfilter_batch,"../../out/R45_pixi_renv/object/015_vst_unfiltered_batch.rds")
+vst_unfilter_batch <- readRDS("../../out/R45_pixi_renv/object/015_vst_unfiltered_batch.rds")
 
 # attempt PCA to see the effect fo the batch correction
 plot_vst_batch <- plotPCA(vst_unfilter_batch,
@@ -354,7 +354,7 @@ show_col(myColors)
 custom_scale_color <- scale_color_manual(values = myColors)
 
 # comapre without batch correction
-vst_unfilter <- readRDS("../out/object/015_vst_unfiltered.rds")
+vst_unfilter <- readRDS("../../out/R45_pixi_renv/object/015_vst_unfiltered.rds")
 
 # attempt PCA to see the effect fo the batch correction
 plot_vst <- plotPCA(vst_unfilter,
@@ -409,7 +409,7 @@ p2_batch <- df_plot_PCA_batch %>%
 # Uses patchwork to stack the uncorrected (top) and corrected (bottom)
 combined_plot <- (p1 + p2) / (p1_batch + p2_batch) + 
   plot_annotation("PCA: Before and After Batch Correction")
-ggsave(plot = combined_plot,filename = "../out/plot/015_PCA_compare.pdf",width = 10,height = 8)
+ggsave(plot = combined_plot,filename = "../../out/R45_pixi_renv/plot/015_PCA_compare.pdf",width = 10,height = 8)
 
 # -------------------------------------------------------------------------
 # z scale the table of expression per gene
@@ -437,7 +437,7 @@ ht3 <- Heatmap(mat3_batch,
 # row_split = rep(c(1,2,3,4),c(2,3,4,7)))
 
 # draw(ht2,heatmap_legend_side = "left")
-pdf("../out/plot/015_heatmap_expression_complexHeatmap_batch_Michele.pdf",width = 8,height = 4)
+pdf("../../out/R45_pixi_renv/plot/015_heatmap_expression_complexHeatmap_batch_Michele.pdf",width = 8,height = 4)
 draw(ht3,heatmap_legend_side = "left",annotation_legend_side = "left",padding = unit(c(2, 2, 10, 40), "mm"))
 dev.off()
 
@@ -458,7 +458,7 @@ vst_value <- mat3 %>%
   ungroup()
 
 # save the table for quicker exploration
-write_tsv(vst_value,"../out/table/015_df_vst_long_Michele.tsv")
+write_tsv(vst_value,"../../out/R45_pixi_renv/table/015_df_vst_long_Michele.tsv")
 
 # plot CPM
 vst_value %>%
@@ -469,7 +469,7 @@ vst_value %>%
   theme_bw() +
   theme(strip.background =element_blank(),
         axis.text.x = element_text(angle = 90,hjust = 1))
-ggsave("../out/plot/015_scatter_expression_batch_Michele.pdf",width = 9,height = 6)
+ggsave("../../out/R45_pixi_renv/plot/015_scatter_expression_batch_Michele.pdf",width = 9,height = 6)
 
 # plot the data as an heatmap
 vst_value %>%
@@ -490,7 +490,7 @@ vst_value %>%
                        oob = scales::squish,
                        name = 'vst batch z-scaled\n within genes') +
   theme(plot.margin = margin(1.5, 0.5, 0.5, 0.5, "cm"))
-ggsave("../out/plot/015_heatmap_expression_batch_Michele.pdf",width = 8,height = 4)
+ggsave("../../out/R45_pixi_renv/plot/015_heatmap_expression_batch_Michele.pdf",width = 8,height = 4)
 
 vst_value %>%
   # force the order
@@ -518,4 +518,4 @@ vst_value %>%
                        oob = scales::squish,
                        name = 'vst batch z-scaled\nwithin genes') +
   theme(plot.margin = margin(1.5, 0.5, 0.5, 0.5, "cm"))
-ggsave("../out/plot/015_heatmap_expression_batch_Michele02.pdf",width = 5,height = 8)
+ggsave("../../out/R45_pixi_renv/plot/015_heatmap_expression_batch_Michele02.pdf",width = 5,height = 8)

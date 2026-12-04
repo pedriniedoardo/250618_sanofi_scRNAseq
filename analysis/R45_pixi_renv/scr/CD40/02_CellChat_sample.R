@@ -7,11 +7,11 @@ library(NMF)
 library(ggalluvial)
 options(stringsAsFactors = FALSE)
 
-# cellchat_CTRL <- readRDS("out/cellchat_CTRL_full.rds")
+# cellchat_CTRL <- readRDS("../../out/R45_pixi_renv/object/cellchat_CTRL_full.rds")
 
 # set up the objects ------------------------------------------------------
 # read in the seurat object
-seurat_CTRL <- readRDS("../scRNAseq_seurat/data/subset_ctrl.rds")
+seurat_CTRL <- readRDS("../../scRNAseq_seurat/data/subset_ctrl.rds")
 # fix the P/F naming to avoid downstream errors
 ref_meta <- seurat_CTRL@meta.data %>%
   rownames_to_column("barcode")
@@ -34,7 +34,7 @@ groupSize <- as.numeric(table(cellchat_CTRL@idents))
 # use CellChatDB.mouse if running on mouse data
 CellChatDB <- CellChatDB.mouse
 showDatabaseCategory(CellChatDB)
-ggsave("images/CellChatDB.pdf",width = 5,height = 5)
+ggsave("../../out/R45_pixi_renv/plot/CellChatDB.pdf",width = 5,height = 5)
 
 # Show the structure of the database
 dplyr::glimpse(CellChatDB$interaction)
@@ -95,17 +95,17 @@ cellchat_CTRL <- aggregateNet(cellchat_CTRL)
 groupSize <- as.numeric(table(cellchat_CTRL@idents))
 par(mfrow = c(1,2), xpd=TRUE)
 
-pdf("images/01_number_of_interactions_cellchat_CTRL.pdf",width = 5,height = 5)
+pdf("../../out/R45_pixi_renv/plot/01_number_of_interactions_cellchat_CTRL.pdf",width = 5,height = 5)
 netVisual_circle(cellchat_CTRL@net$count, vertex.weight = groupSize, weight.scale = T, label.edge= F, title.name = "Number of interactions")
 dev.off()
 
-pdf("images/01_strength_of_interactions_cellchat_CTRL.pdf",width = 5,height = 5)
+pdf("../../out/R45_pixi_renv/plot/01_strength_of_interactions_cellchat_CTRL.pdf",width = 5,height = 5)
 netVisual_circle(cellchat_CTRL@net$weight, vertex.weight = groupSize, weight.scale = T, label.edge= F, title.name = "Interaction weights/strength")
 dev.off()
 
 # focus on the IMMUNE cells communication
 mat <- cellchat_CTRL@net$weight
-# pdf("images/01_grid_interactions_cellchat_CTRL.pdf",width = 10,height = 10)
+# pdf("../../out/R45_pixi_renv/plot/01_grid_interactions_cellchat_CTRL.pdf",width = 10,height = 10)
 # par(mfrow = c(3,3), xpd=TRUE)
 # for (i in 1:nrow(mat)) {
 #   mat2 <- matrix(0, nrow = nrow(mat), ncol = ncol(mat), dimnames = dimnames(mat))
@@ -114,7 +114,7 @@ mat <- cellchat_CTRL@net$weight
 # }
 # dev.off()
 
-pdf("images/01_grid_interactions_cellchat_CTRL.pdf",width = 10,height = 10)
+pdf("../../out/R45_pixi_renv/plot/01_grid_interactions_cellchat_CTRL.pdf",width = 10,height = 10)
 par(mfrow = c(3,3), xpd=TRUE)
 for (i in 1:nrow(mat)) {
   mat2 <- matrix(0, nrow = nrow(mat), ncol = ncol(mat), dimnames = dimnames(mat))
@@ -129,7 +129,7 @@ cellchat_CTRL <- netAnalysis_computeCentrality(cellchat_CTRL, slot.name = "netP"
 ht1 <- netAnalysis_signalingRole_heatmap(cellchat_CTRL, pattern = "outgoing",height = 16)
 ht2 <- netAnalysis_signalingRole_heatmap(cellchat_CTRL, pattern = "incoming",height = 16)
 
-pdf("images/02_contribution_cellchat_CTRL.pdf",width = 11,height = 16)
+pdf("../../out/R45_pixi_renv/plot/02_contribution_cellchat_CTRL.pdf",width = 11,height = 16)
 ht1 + ht2
 dev.off()
 
@@ -137,7 +137,7 @@ dev.off()
 gg1 <- netAnalysis_signalingRole_scatter(cellchat_CTRL)
 #> Signaling role analysis on the cell-cell communication network from user's input
 gg1
-ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
+ggsave("../../out/R45_pixi_renv/plot/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 
 # -------------------------------------------------------------------------
 # #> Signaling role analysis on the aggregated cell-cell communication network from all signaling pathways
@@ -148,11 +148,11 @@ ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 # # gg4 <- netAnalysis_signalingRole_scatter(cellchat_CTRL, signaling = c("PSAP"))
 # 
 # gg2_IMM
-# ggsave("images/02_contribution_subset_IMM_OUT_cellchat_CTRL.pdf",width = 5,height = 5)
+# ggsave("../../out/R45_pixi_renv/plot/02_contribution_subset_IMM_OUT_cellchat_CTRL.pdf",width = 5,height = 5)
 # # gg3
-# # ggsave("images/02_contribution_SPP1_cellchat_CTRL.pdf",width = 5,height = 5)
+# # ggsave("../../out/R45_pixi_renv/plot/02_contribution_SPP1_cellchat_CTRL.pdf",width = 5,height = 5)
 # # gg4
-# # ggsave("images/02_contribution_PSAP_cellchat_CTRL.pdf",width = 5,height = 5)
+# # ggsave("../../out/R45_pixi_renv/plot/02_contribution_PSAP_cellchat_CTRL.pdf",width = 5,height = 5)
 # 
 # #
 # pathways.show_IMM <- c("SPP1","PSAP")
@@ -160,28 +160,28 @@ ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 # # Hierarchy plot
 # # Here we define `vertex.receive` so that the left portion of the hierarchy plot shows signaling to fibroblast and the right portion shows signaling to immune cells 
 # vertex.receiver = seq(1,3) # a numeric vector. 
-# pdf("images/02_contribution_hierarchy_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_hierarchy_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_IMM, function(x){
 #   netVisual_aggregate(cellchat_CTRL, signaling = x,  vertex.receiver = vertex.receiver,layout = "hierarchy")
 # })
 # dev.off()
 # # also other approach in terms of aesthtuchs
 # vertex.receiver = seq(1,3) # a numeric vector. 
-# pdf("images/02_contribution_chord_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_chord_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_IMM, function(x){
 #   netVisual_aggregate(cellchat_CTRL, signaling = x,  vertex.receiver = vertex.receiver,layout = "chord")
 # })
 # dev.off()
 # #
 # vertex.receiver = seq(1,3) # a numeric vector. 
-# pdf("images/02_contribution_circle_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_circle_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_IMM, function(x){
 #   netVisual_aggregate(cellchat_CTRL, signaling = x,  vertex.receiver = vertex.receiver,layout = "circle")
 # })
 # dev.off()
 # 
 # # Heatmap
-# pdf("images/02_contribution_heatmap_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_heatmap_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_IMM, function(x){
 #   netVisual_heatmap(cellchat_CTRL, signaling = x, color.heatmap = "Reds")
 # })
@@ -191,26 +191,26 @@ ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 # 
 # # Compute the contribution of each ligand-receptor pair to the overall signaling pathway and visualize cell-cell communication mediated by a single ligand-receptor pair
 # netAnalysis_contribution(cellchat_CTRL, signaling = pathways.show_IMM)
-# ggsave("images/02_contribution_braplotLR_IMM_OUT_cellchat_CTRL.pdf",width = 5,height = 5)
+# ggsave("../../out/R45_pixi_renv/plot/02_contribution_braplotLR_IMM_OUT_cellchat_CTRL.pdf",width = 5,height = 5)
 # 
 # #
 # pairLR <- extractEnrichedLR(cellchat_CTRL, signaling = pathways.show_IMM, geneLR.return = FALSE)
 # # LR.show <- pairLR[1,] # show one ligand-receptor pair
 # # Hierarchy plot
 # vertex.receiver = seq(1,3) # a numeric vector
-# pdf("images/02_contribution_hierarcyLR_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_hierarcyLR_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pairLR$interaction_name, function(x){
 #   netVisual_individual(cellchat_CTRL, signaling = pathways.show_IMM,  pairLR.use = x, vertex.receiver = vertex.receiver,layout = "hierarchy")
 # })
 # dev.off()
 # #
-# pdf("images/02_contribution_circleLR_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_circleLR_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pairLR$interaction_name, function(x){
 #   netVisual_individual(cellchat_CTRL, signaling = pathways.show_IMM,  pairLR.use = x, vertex.receiver = vertex.receiver,layout = "circle")
 # })
 # dev.off()
 # #
-# pdf("images/02_contribution_chordLR_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_chordLR_IMM_OUT_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pairLR$interaction_name, function(x){
 #   netVisual_individual(cellchat_CTRL, signaling = pathways.show_IMM,  pairLR.use = x, vertex.receiver = vertex.receiver,layout = "chord")
 # })
@@ -224,7 +224,7 @@ ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 # gg2_AST <- netAnalysis_signalingRole_scatter(cellchat_CTRL, signaling = c("CD99", "SPP1","COLLAGEN","LAMININ","FN1","CDH","BMP"))
 # #> Signaling role analysis on the cell-cell communication network from user's input
 # gg2_AST
-# ggsave("images/02_contribution_subset_AST_IN_cellchat_CTRL.pdf",width = 5,height = 5)
+# ggsave("../../out/R45_pixi_renv/plot/02_contribution_subset_AST_IN_cellchat_CTRL.pdf",width = 5,height = 5)
 # 
 # #
 # pathways.show_AST <- c("CD99", "SPP1","COLLAGEN","LAMININ","FN1","CDH","BMP")
@@ -232,28 +232,28 @@ ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 # # Hierarchy plot
 # # Here we define `vertex.receive` so that the left portion of the hierarchy plot shows signaling to fibroblast and the right portion shows signaling to immune cells 
 # vertex.receiver = seq(1,3) # a numeric vector. 
-# pdf("images/02_contribution_hierarchy_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_hierarchy_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_AST, function(x){
 #   netVisual_aggregate(cellchat_CTRL, signaling = x,  vertex.receiver = vertex.receiver,layout = "hierarchy")
 # })
 # dev.off()
 # # also other approach in terms of aesthtuchs
 # vertex.receiver = seq(1,3) # a numeric vector. 
-# pdf("images/02_contribution_chord_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_chord_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_AST, function(x){
 #   netVisual_aggregate(cellchat_CTRL, signaling = x,  vertex.receiver = vertex.receiver,layout = "chord")
 # })
 # dev.off()
 # #
 # vertex.receiver = seq(1,3) # a numeric vector. 
-# pdf("images/02_contribution_circle_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_circle_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_AST, function(x){
 #   netVisual_aggregate(cellchat_CTRL, signaling = x,  vertex.receiver = vertex.receiver,layout = "circle")
 # })
 # dev.off()
 # 
 # # Heatmap
-# pdf("images/02_contribution_heatmap_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_heatmap_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pathways.show_AST, function(x){
 #   netVisual_heatmap(cellchat_CTRL, signaling = x, color.heatmap = "Reds")
 # })
@@ -263,26 +263,26 @@ ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 # 
 # # Compute the contribution of each ligand-receptor pair to the overall signaling pathway and visualize cell-cell communication mediated by a single ligand-receptor pair
 # netAnalysis_contribution(cellchat_CTRL, signaling = pathways.show_AST)
-# ggsave("images/02_contribution_braplotLR_AST_IN_cellchat_CTRL.pdf",width = 5,height = 10)
+# ggsave("../../out/R45_pixi_renv/plot/02_contribution_braplotLR_AST_IN_cellchat_CTRL.pdf",width = 5,height = 10)
 # 
 # #
 # pairLR <- extractEnrichedLR(cellchat_CTRL, signaling = pathways.show_AST, geneLR.return = FALSE)
 # # LR.show <- pairLR[1,] # show one ligand-receptor pair
 # # Hierarchy plot
 # vertex.receiver = seq(1,3) # a numeric vector
-# pdf("images/02_contribution_hierarcyLR_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_hierarcyLR_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pairLR$interaction_name, function(x){
 #   netVisual_individual(cellchat_CTRL, signaling = pathways.show_AST,  pairLR.use = x, vertex.receiver = vertex.receiver,layout = "hierarchy")
 # })
 # dev.off()
 # #
-# pdf("images/02_contribution_circleLR_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_circleLR_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pairLR$interaction_name, function(x){
 #   netVisual_individual(cellchat_CTRL, signaling = pathways.show_AST,  pairLR.use = x, vertex.receiver = vertex.receiver,layout = "circle")
 # })
 # dev.off()
 # #
-# pdf("images/02_contribution_chordLR_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/02_contribution_chordLR_AST_IN_cellchat_CTRL.pdf",width = 10,height = 7)
 # lapply(pairLR$interaction_name, function(x){
 #   netVisual_individual(cellchat_CTRL, signaling = pathways.show_AST,  pairLR.use = x, vertex.receiver = vertex.receiver,layout = "chord")
 # })
@@ -296,19 +296,19 @@ ggsave("images/02_contribution_all_cellchat_CTRL.pdf",width = 5,height = 5)
 # show all the significant interactions (L-R pairs) from some cell groups (defined by 'sources.use') to other cell groups (defined by 'targets.use')
 levels(cellchat_CTRL@idents)
 netVisual_bubble(cellchat_CTRL, sources.use = 13, targets.use = c(1:18), remove.isolate = FALSE)
-ggsave("images/03_contribution_bubble_from_ENDO_OUT_LR_cellchat_CTRL.pdf",width = 5,height = 17)
+ggsave("../../out/R45_pixi_renv/plot/03_contribution_bubble_from_ENDO_OUT_LR_cellchat_CTRL.pdf",width = 5,height = 17)
 # look at what comes into ASTRO
 levels(cellchat_CTRL@idents)
 netVisual_bubble(cellchat_CTRL, sources.use = c(1:18), targets.use = 13, remove.isolate = FALSE)
-ggsave("images/03_contribution_bubble_to_ENDO_IN_LR_cellchat_CTRL.pdf",width = 5,height = 17)
+ggsave("../../out/R45_pixi_renv/plot/03_contribution_bubble_to_ENDO_IN_LR_cellchat_CTRL.pdf",width = 5,height = 17)
 
 # # show all the significant interactions (L-R pairs) from some cell groups (defined by 'sources.use') to other cell groups (defined by 'targets.use')
 # # show all the interactions sending from Inflam.FIB
-# pdf("images/03_contribution_circle_from_IMM_OUT_LR_cellchat_CTRL.pdf",width = 7,height = 7)
+# pdf("../../out/R45_pixi_renv/plot/03_contribution_circle_from_IMM_OUT_LR_cellchat_CTRL.pdf",width = 7,height = 7)
 # netVisual_chord_gene(cellchat_CTRL, sources.use = 2, targets.use = c(1:7), lab.cex = 0.5,legend.pos.y = 30)
 # dev.off()
 # 
-# pdf("images/03_contribution_circle_to_AST_IN_LR_cellchat_CTRL.pdf",width = 10,height = 10)
+# pdf("../../out/R45_pixi_renv/plot/03_contribution_circle_to_AST_IN_LR_cellchat_CTRL.pdf",width = 10,height = 10)
 # netVisual_chord_gene(cellchat_CTRL, sources.use = c(1:7), targets.use = 1, lab.cex = 0.5,legend.pos.y = 30)
 # dev.off()
 
@@ -321,11 +321,11 @@ ggsave("images/03_contribution_bubble_to_ENDO_IN_LR_cellchat_CTRL.pdf",width = 5
 # cellchat_CTRL <- netAnalysis_computeCentrality(cellchat_CTRL, slot.name = "netP")
 
 # # Visualize the computed centrality scores using heatmap, allowing ready identification of major signaling roles of cell groups
-# pdf("images/04_contribution_role_IMM_OUT_cellchat_CTRL.pdf",width = 5,height = 5)
+# pdf("../../out/R45_pixi_renv/plot/04_contribution_role_IMM_OUT_cellchat_CTRL.pdf",width = 5,height = 5)
 # netAnalysis_signalingRole_network(cellchat_CTRL, signaling = pathways.show_IMM, width = 8, height = 2.5, font.size = 10)
 # dev.off()
 # 
-# pdf("images/04_contribution_role_AST_IN_cellchat_CTRL.pdf",width = 5,height = 5)
+# pdf("../../out/R45_pixi_renv/plot/04_contribution_role_AST_IN_cellchat_CTRL.pdf",width = 5,height = 5)
 # netAnalysis_signalingRole_network(cellchat_CTRL, signaling = pathways.show_AST, width = 8, height = 2.5, font.size = 10)
 # dev.off()
 
@@ -343,29 +343,29 @@ ggsave("images/03_contribution_bubble_to_ENDO_IN_LR_cellchat_CTRL.pdf",width = 5
 # library(ggalluvial)
 # Here we run selectK to infer the number of patterns.
 selectK(cellchat_CTRL, pattern = "outgoing")
-ggsave("images/selectK_outgoing_cellchat_CTRL.pdf",width = 8,height = 4)
+ggsave("../../out/R45_pixi_renv/plot/selectK_outgoing_cellchat_CTRL.pdf",width = 8,height = 4)
 dev.off()
 # Both Cophenetic and Silhouette values begin to drop suddenly when the number of outgoing patterns is 6.
 nPatterns <- 6
-pdf("images/patterns_outgoing_cellchat_CTRL.pdf",width = 15,height = 17)
+pdf("../../out/R45_pixi_renv/plot/patterns_outgoing_cellchat_CTRL.pdf",width = 15,height = 17)
 cellchat_CTRL <- identifyCommunicationPatterns(cellchat_CTRL, pattern = "outgoing", k = nPatterns,height = 17,width = 10)
 dev.off()
 # river plot
 netAnalysis_river(cellchat_CTRL, pattern = "outgoing")
-ggsave("images/river_outgoing_cellchat_CTRL.pdf",width = 8,height = 10)
+ggsave("../../out/R45_pixi_renv/plot/river_outgoing_cellchat_CTRL.pdf",width = 8,height = 10)
 # Identify and visualize incoming communication pattern of target  --------
 # Incoming patterns show how the target cells (i.e. cells as signal receivers) coordinate with each other as well as how they coordinate with certain signaling pathways to respond to incoming signals.
 selectK(cellchat_CTRL, pattern = "incoming")
-ggsave("images/selectK_incoming_cellchat_CTRL.pdf",width = 8,height = 4)
+ggsave("../../out/R45_pixi_renv/plot/selectK_incoming_cellchat_CTRL.pdf",width = 8,height = 4)
 dev.off()
 # siluette values begin to drop when the number of incoming patterns is 4.
 nPatterns <- 5
-pdf("images/patterns_incoming_cellchat_CTRL.pdf",width = 15,height = 17)
+pdf("../../out/R45_pixi_renv/plot/patterns_incoming_cellchat_CTRL.pdf",width = 15,height = 17)
 cellchat_CTRL <- identifyCommunicationPatterns(cellchat_CTRL, pattern = "incoming", k = nPatterns,height = 17,width = 10)
 dev.off()
 # river plot
 netAnalysis_river(cellchat_CTRL, pattern = "incoming")
-ggsave("images/river_incoming_cellchat_CTRL.pdf",width = 8,height = 10)
+ggsave("../../out/R45_pixi_renv/plot/river_incoming_cellchat_CTRL.pdf",width = 8,height = 10)
 # Manifold and classification learning analysis of signaling netwo --------
 # Manifold and classification learning analysis of signaling networks
 
@@ -377,7 +377,7 @@ cellchat_CTRL <- netClustering(cellchat_CTRL, type = "functional")
 #> Classification learning of the signaling networks for a single dataset
 # Visualization in 2D-space
 netVisual_embedding(cellchat_CTRL, type = "structural", label.size = 3.5)
-ggsave("images/netVisual_structural_cellchat_CTRL.pdf",width = 5,height = 5)
+ggsave("../../out/R45_pixi_renv/plot/netVisual_structural_cellchat_CTRL.pdf",width = 5,height = 5)
 
 #
 cellchat_CTRL <- computeNetSimilarity(cellchat_CTRL, type = "structural")
@@ -387,7 +387,7 @@ cellchat_CTRL <- netClustering(cellchat_CTRL, type = "structural")
 #> Classification learning of the signaling networks for a single dataset
 # Visualization in 2D-space
 netVisual_embedding(cellchat_CTRL, type = "structural", label.size = 3.5)
-ggsave("images/netVisual_functional_cellchat_CTRL.pdf",width = 5,height = 5)
+ggsave("../../out/R45_pixi_renv/plot/netVisual_functional_cellchat_CTRL.pdf",width = 5,height = 5)
 
 # Part V: Save the CellChat object ----------------------------------------
-saveRDS(cellchat_CTRL, file = "out/cellchat_CTRL_full.rds")
+saveRDS(cellchat_CTRL, file = "../../out/R45_pixi_renv/object/cellchat_CTRL_full.rds")

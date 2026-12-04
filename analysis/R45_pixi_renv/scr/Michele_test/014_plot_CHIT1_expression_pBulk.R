@@ -20,15 +20,15 @@ library(SeuratWrappers)
 
 # produce the table for the different runs --------------------------------
 # read in the shafflick Blood dataset
-scobj_BLOOD <- readRDS("../out/object/013_schafflick_blood_full.rds")
+scobj_BLOOD <- readRDS("../../out/R45_pixi_renv/object/013_schafflick_blood_full.rds")
 DimPlot(scobj_BLOOD,raster = T,group.by = "cell_id.l1",label = T)
 
 # read in the CSF dataset
-scobj_CSF <- readRDS("../out/object/013_schafflick_csf_full.rds")
+scobj_CSF <- readRDS("../../out/R45_pixi_renv/object/013_schafflick_csf_full.rds")
 DimPlot(scobj_CSF,raster = T,group.by = "cell_id.l1",label = T)
 
 # read in the Absinta IMM dataset
-scobj_IMM <- readRDS("../data/data/all20_immune.rds") %>%
+scobj_IMM <- readRDS("../../data/data/all20_immune.rds") %>%
   UpdateSeuratObject()
 DimPlot(scobj_IMM,raster = T,group.by = "seurat_clusters",label = T)
 
@@ -99,8 +99,8 @@ meta_full <- data.frame(sample = colnames(counts_full) %>% unname()) %>%
   separate(sample,into = c("dataset","cell_id"),sep="_",remove = F)
 
 # save the metadata and the full matrix
-saveRDS(counts_full,"../out/object/014_count_full.rds")
-saveRDS(meta_full,"../out/object/014_meta_full.rds")
+saveRDS(counts_full,"../../out/R45_pixi_renv/object/014_count_full.rds")
+saveRDS(meta_full,"../../out/R45_pixi_renv/object/014_meta_full.rds")
 
 # buld the DESeq2 object --------------------------------------------------
 # build the model, I am not really using it.
@@ -109,7 +109,7 @@ design_full <- model.matrix(~ batch)
 colnames(design_full)[1] <- c("intercept")
 
 # save the disign
-saveRDS(design_full,"../out/object/014_design_full.rds")
+saveRDS(design_full,"../../out/R45_pixi_renv/object/014_design_full.rds")
 
 # Create DESeq2 object   
 dds <- DESeqDataSetFromMatrix(countData = counts_full,
@@ -130,11 +130,11 @@ vst_unfiltered <- vst(dds, blind = T)
 vst_filter <- vst(dds_filter, blind = T)
 
 # save the objecs
-saveRDS(dds_filter,"../out/object/014_dds_filter.rds")
-saveRDS(dds,"../out/object/014_dds.rds")
+saveRDS(dds_filter,"../../out/R45_pixi_renv/object/014_dds_filter.rds")
+saveRDS(dds,"../../out/R45_pixi_renv/object/014_dds.rds")
 
-saveRDS(vst_filter,"../out/object/014_vst_filter.rds")
-saveRDS(vst_unfiltered,"../out/object/014_vst_unfiltered.rds")
+saveRDS(vst_filter,"../../out/R45_pixi_renv/object/014_vst_filter.rds")
+saveRDS(vst_unfiltered,"../../out/R45_pixi_renv/object/014_vst_unfiltered.rds")
 
 # explore the expression of GOIs ------------------------------------------
 # define the GOIs
@@ -188,7 +188,7 @@ df_counts_long <- left_join(count_norm,count_raw,by = c("gene","sample")) %>%
   ungroup()
 
 # save the table for quicker exploration
-write_tsv(df_counts_long,"../out/table/014_df_counts_long.tsv")
+write_tsv(df_counts_long,"../../out/R45_pixi_renv/table/014_df_counts_long.tsv")
 
 # confirm the scaling direction
 df_counts_long %>%
@@ -204,7 +204,7 @@ df_counts_long %>%
   theme_bw() +
   theme(strip.background =element_blank(),
         axis.text.x = element_text(angle = 90,hjust = 1))
-ggsave("../out/plot/014_scatter_expression_normCount.pdf",width = 6,height = 3)
+ggsave("../../out/R45_pixi_renv/plot/014_scatter_expression_normCount.pdf",width = 6,height = 3)
 
 # plot CPM
 df_counts_long %>%
@@ -215,7 +215,7 @@ df_counts_long %>%
   theme_bw() +
   theme(strip.background =element_blank(),
         axis.text.x = element_text(angle = 90,hjust = 1))
-ggsave("../out/plot/014_scatter_expression_CPM.pdf",width = 6,height = 3)
+ggsave("../../out/R45_pixi_renv/plot/014_scatter_expression_CPM.pdf",width = 6,height = 3)
 
 # plot the data as an heatmap
 df_counts_long %>%
@@ -236,7 +236,7 @@ df_counts_long %>%
                        oob = scales::squish,
                        name = 'norm exp z-scaled\n within genes') +
   theme(plot.margin = margin(2, 0.5, 0.5, 0.5, "cm"))
-ggsave("../out/plot/014_heatmap_expression.pdf",width = 8,height = 3)
+ggsave("../../out/R45_pixi_renv/plot/014_heatmap_expression.pdf",width = 8,height = 3)
 
 # plot with complexheatmap
 mat <- assay(vst_unfiltered)[rownames(vst_unfiltered) %in% GOI, ]
@@ -280,7 +280,7 @@ ht2 <- Heatmap(mat2,
 # row_split = rep(c(1,2,3,4),c(2,3,4,7)))
 
 # draw(ht2,heatmap_legend_side = "left")
-pdf("../out/plot/014_heatmap_expression_complexHeatmap.pdf",width = 8,height = 3)
+pdf("../../out/R45_pixi_renv/plot/014_heatmap_expression_complexHeatmap.pdf",width = 8,height = 3)
 draw(ht2,heatmap_legend_side = "left",annotation_legend_side = "left",padding = unit(c(2, 2, 10, 40), "mm"))
 dev.off()
 
