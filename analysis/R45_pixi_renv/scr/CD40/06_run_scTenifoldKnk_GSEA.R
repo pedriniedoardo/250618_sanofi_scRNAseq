@@ -80,6 +80,9 @@ walk(names(list_ranks), function(run){
     ranks <- list_ranks[[run]]
     prefix <- paste0(run,"_",coll)
 
+    # scoreType = "pos" (one-sided test): the ranking metric is the distance, a non-negative magnitude without direction.
+    # Only the enrichment among the most perturbed genes (top of the list) is meaningful, the bottom means "barely perturbed",
+    # not "down-regulated". For the same reason the NES does not indicate up- or down-regulation.
     set.seed(55)
     res <- fgsea(pathways, ranks, minSize=1, maxSize=500, scoreType="pos") %>%
       arrange(padj,-abs(NES))
