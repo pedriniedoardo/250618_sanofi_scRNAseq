@@ -1,11 +1,10 @@
 # AIM ---------------------------------------------------------------------
-# simulate the KO of one gene (CD40 or CD40LG) in the brain IMM dataset with scTenifoldKnk
+# simulate the KO of CD40 in the brain IMM dataset with scTenifoldKnk
 # adapted from scr/test/02_run_scTenifoldKnk_test_01.R
 # the genes are filtered following the same approach used in the scTenifoldKnk QC, then the KO gene is added back
 # usage (from the project root, analysis/R45_pixi_renv):
-# cell selection: CCA (matrix from 03_generate_tables_scTenifoldKnk_CCA.R)
-# pixi run Rscript scr/CD40/04_run_scTenifoldKnk_CCA.R CD40
-# pixi run Rscript scr/CD40/04_run_scTenifoldKnk_CCA.R CD40LG
+# cell selection: ALL (matrix from 03_generate_tables_scTenifoldKnk_ALL.R)
+# pixi run Rscript scr/CD40/04_run_scTenifoldKnk_ALL_CD40.R
 
 # libraries ---------------------------------------------------------------
 # renv::install("cailab-tamu/scTenifoldKnk")
@@ -117,11 +116,10 @@ dRegulation <- function(manifoldOutput, gKO){
 }
 
 # parameters --------------------------------------------------------------
-# gene to KO from the command line (default CD40)
-args <- commandArgs(trailingOnly = TRUE)
-gKO <- if(length(args) >= 1) args[1] else "CD40"
+# gene to KO
+gKO <- "CD40"
 # cell selection
-subset_id <- "CCA"
+subset_id <- "ALL"
 print(paste0("simulating the KO of: ",gKO," in the IMM cell selection: ",subset_id))
 
 qc_mtThreshold = 0.1

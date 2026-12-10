@@ -2,7 +2,6 @@
 # GSEA on the output of the simulated KO of CD40 and CD40LG in the brain IMM dataset
 # genes are ranked by the scTenifoldKnk distance (scoreType = "pos")
 # adapted from scr/test/test_run_IMMUNE_GSEA_{HALLMARK,KEGG,REACTOME}_BTK.R (one script, loop over KO genes and collections)
-# run from the project root (analysis/R45_pixi_renv)
 
 # libraries ---------------------------------------------------------------
 library(tidyverse)
@@ -16,7 +15,10 @@ GOI <- c("CD40","CD40LG")
 SUBSETS <- c("CCA","ALL")
 # one run per cell selection and KO gene, e.g. IMM_CCA_KO_CD40
 df_runs <- expand_grid(subset_id = SUBSETS, gene = GOI) %>%
-  mutate(run = paste0("IMM_",subset_id,"_KO_",gene))
+  mutate(run = paste0("IMM_",subset_id,"_KO_",gene)) %>%
+  # remove the IMM_CCA_KO_CD40LG: the distances are at the numerical noise level (max ~3e-15 vs 1e-5 - 3e-6 in the other runs,
+  # CD40LG itself ~1e-16, not the top gene), so the ranking and the p.adj (relative to the mean distance) are not informative
+  filter(!run %in% c("IMM_CCA_KO_CD40LG"))
 RUNS <- setNames(df_runs$gene, df_runs$run)
 
 # msigdbr >= 10 renamed category/subcategory into collection/subcollection, and KEGG into KEGG_LEGACY
@@ -69,8 +71,10 @@ glimpse(list_ranks)
 lapply(list_ranks, function(x) head(sort(x,decreasing = T)))
 
 # RUN GSEA ----------------------------------------------------------------
-for(run in names(list_ranks)){
-  for(coll in names(list_pathways)){
+# run<- "IMM_CCA_KO_CD40"
+# coll <- "HALLMARK"
+walk(names(list_ranks), function(run){
+  walk(names(list_pathways), function(coll){
     print(paste0("GSEA ",run," - ",coll))
     pathways <- list_pathways[[coll]]
     ranks <- list_ranks[[run]]
@@ -134,5 +138,5 @@ for(run in names(list_ranks)){
     if(length(plot_pathway) > 0){
       ggsave(plot = wrap_plots(plot_pathway),paste0("../../out/R45_pixi_renv/plot/06_GSEA_profile_",prefix,"_all.pdf"),width = 15,height = 15)
     }
-  }
-}
+  })
+})

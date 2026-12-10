@@ -112,7 +112,7 @@ df_avg_CSF <- average_GOI_CSF$RNA %>%
   # filter(!str_detect(group,pattern="doublet|unassigned")) |> 
   mutate(pathology_class = str_extract(group,pattern = c("CSF.CTRL|CSF.MS"))) |> 
   mutate(donor = str_extract(group,pattern = c("MS19270|MS49131|MS58637|MS60249|MS71658|MS74594|PST45044|PST95809|PTC32190|PTC41540|PTC85037"))) |>
-  mutate(expertAnno.l1 = str_extract(group,pattern = c("B|CD4.T|CD8.T|DC|Mono|NK|other|other.T|uncertain")))
+  mutate(expertAnno.l1 = str_extract(group,pattern = c("B|CD4.T|CD8.T|DC|Mono|NK|other.T|other|uncertain")))
 
 df_avg_CSF %>%
   filter(is.na(expertAnno.l1)|is.na(donor)|is.na(pathology_class))
@@ -135,7 +135,7 @@ df_avg_BLOOD <- average_GOI_BLOOD$RNA %>%
   # filter(!str_detect(group,pattern="doublet|unassigned")) |> 
   mutate(pathology_class = str_extract(group,pattern = c("blood.ctrl|blood.MS"))) |> 
   mutate(donor = str_extract(group,pattern = c("MS19270|MS49131|MS60249|MS71658|MS74594|PST83775|PST95809|PTC32190|PTC41540|PTC85037"))) |>
-  mutate(expertAnno.l1 = str_extract(group,pattern = c("B|CD4.T|CD8.T|DC|Mono|NK|other|other.T|uncertain")))
+  mutate(expertAnno.l1 = str_extract(group,pattern = c("B|CD4.T|CD8.T|DC|Mono|NK|other.T|other|uncertain")))
 
 df_avg_BLOOD %>%
   filter(is.na(expertAnno.l1)|is.na(donor)|is.na(pathology_class))
@@ -147,7 +147,7 @@ df_avg_brain |>
   # ggplot(aes(x=NMDA_time,y=count)) + 
   ggplot(aes(x=expertAnno.l1,y=avg_exp))+
   geom_boxplot(outlier.shape = NA)+
-  geom_point(position = position_jitter(width = 0.1),alpha = 0.6)+
+  geom_point(position = position_jitter(width = 0.1,height = 0),alpha = 0.6)+
   # geom_col()+
   # facet_wrap(~cell_type2,scales = "free")+
   theme_bw()+
@@ -163,7 +163,7 @@ df_avg_brain |>
   # ggplot(aes(x=NMDA_time,y=count)) + 
   ggplot(aes(x=pathology_class,y=avg_exp))+
   geom_boxplot(outlier.shape = NA)+
-  geom_point(position = position_jitter(width = 0.1),alpha = 0.6)+
+  geom_point(position = position_jitter(width = 0.1,height = 0),alpha = 0.6)+
   # geom_col()+
   # facet_wrap(~cell_type2,scales = "free")+
   theme_bw()+
@@ -180,7 +180,7 @@ df_avg_CSF |>
   # ggplot(aes(x=NMDA_time,y=count)) + 
   ggplot(aes(x=expertAnno.l1,y=avg_exp))+
   geom_boxplot(outlier.shape = NA)+
-  geom_point(position = position_jitter(width = 0.1),alpha = 0.6)+
+  geom_point(position = position_jitter(width = 0.1,height = 0),alpha = 0.6)+
   # geom_col()+
   # facet_wrap(~cell_type2,scales = "free")+
   theme_bw()+
@@ -196,7 +196,7 @@ df_avg_CSF |>
   # ggplot(aes(x=NMDA_time,y=count)) + 
   ggplot(aes(x=pathology_class,y=avg_exp))+
   geom_boxplot(outlier.shape = NA)+
-  geom_point(position = position_jitter(width = 0.1),alpha = 0.6)+
+  geom_point(position = position_jitter(width = 0.1,height = 0),alpha = 0.6)+
   # geom_col()+
   # facet_wrap(~cell_type2,scales = "free")+
   theme_bw()+
@@ -213,7 +213,7 @@ df_avg_BLOOD |>
   # ggplot(aes(x=NMDA_time,y=count)) + 
   ggplot(aes(x=expertAnno.l1,y=avg_exp))+
   geom_boxplot(outlier.shape = NA)+
-  geom_point(position = position_jitter(width = 0.1),alpha = 0.6)+
+  geom_point(position = position_jitter(width = 0.1,height = 0),alpha = 0.6)+
   # geom_col()+
   # facet_wrap(~cell_type2,scales = "free")+
   theme_bw()+
@@ -229,7 +229,7 @@ df_avg_BLOOD |>
   # ggplot(aes(x=NMDA_time,y=count)) + 
   ggplot(aes(x=pathology_class,y=avg_exp))+
   geom_boxplot(outlier.shape = NA)+
-  geom_point(position = position_jitter(width = 0.1),alpha = 0.6)+
+  geom_point(position = position_jitter(width = 0.1,height = 0),alpha = 0.6)+
   # geom_col()+
   # facet_wrap(~cell_type2,scales = "free")+
   theme_bw()+

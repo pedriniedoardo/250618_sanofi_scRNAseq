@@ -17,7 +17,8 @@ subset_id <- "ALL"
 min_cells <- 4
 
 # read in the data --------------------------------------------------------
-scobj_IMM <- readRDS("../../data/data/all20_immune.rds")
+scobj_IMM <- readRDS("../../data/data/all20_immune.rds") %>%
+  UpdateSeuratObject()
 
 DimPlot(scobj_IMM,raster = T,group.by = "seurat_clusters",label = T)
 

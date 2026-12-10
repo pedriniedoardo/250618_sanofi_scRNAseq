@@ -1,8 +1,6 @@
 # AIM ---------------------------------------------------------------------
 # enrichR on the significant genes (p.adj < 0.05) from the simulated KO of CD40 and CD40LG in the brain IMM dataset
 # adapted from scr/test/test_out_IMMUNE_enrichr_BTK.R
-# needs internet access (queries the enrichR server): run it from a node with internet access
-# run from the project root (analysis/R45_pixi_renv)
 
 # libraries ---------------------------------------------------------------
 library(tidyverse)
@@ -14,19 +12,22 @@ GOI <- c("CD40","CD40LG")
 SUBSETS <- c("CCA","ALL")
 # one run per cell selection and KO gene, e.g. IMM_CCA_KO_CD40
 df_runs <- expand_grid(subset_id = SUBSETS, gene = GOI) %>%
-  mutate(run = paste0("IMM_",subset_id,"_KO_",gene))
+  mutate(run = paste0("IMM_",subset_id,"_KO_",gene)) %>%
+  # remove the IMM_CCA_KO_CD40LG: the distances are at the numerical noise level (max ~3e-15 vs 1e-5 - 3e-6 in the other runs,
+  # CD40LG itself ~1e-16, not the top gene), so the ranking and the p.adj (relative to the mean distance) are not informative
+  filter(!run %in% c("IMM_CCA_KO_CD40LG"))
 RUNS <- setNames(df_runs$gene, df_runs$run)
 
 # DB selection ------------------------------------------------------------
 dbs <- listEnrichrDbs()
 # filter for the db of interest
 dbs %>%
-  filter(str_detect(libraryName,pattern = "Atlas|Azim"))
+  filter(str_detect(libraryName,pattern = "Azimuth"))
 
 # full and short (KEGG + HALLMARK) selection
 list_dbs <- list(
-  full = c("KEGG_2021_Human","MSigDB_Hallmark_2020","Reactome_2016","Human_Gene_Atlas","Azimuth_Cell_Types_2021"),
-  short = c("KEGG_2021_Human","MSigDB_Hallmark_2020")
+  full = c("KEGG_2026","MSigDB_Hallmark_2020","Reactome_Pathways_2024","Human_Gene_Atlas","Azimuth_Cell_Types_2021")
+  # short = c("KEGG_2026","MSigDB_Hallmark_2020")
 )
 
 # GENE SELECTION ----------------------------------------------------------
@@ -47,14 +48,16 @@ list_res_tot <- lapply(names(RUNS), function(run){
 lapply(list_res_tot, length)
 
 # query -------------------------------------------------------------------
-for(run in names(list_res_tot)){
+# run <- "IMM_CCA_KO_CD40"
+# sel <- "full"
+walk(names(list_res_tot), function(run){
   genes <- list_res_tot[[run]]
   if(length(genes) == 0){
     message("no significant genes for ",run,", skipping enrichR")
-    next
+    return(invisible(NULL))
   }
 
-  for(sel in names(list_dbs)){
+  walk(names(list_dbs), function(sel){
     print(paste0("enrichR ",run," - ",sel))
 
     df_enrichr_annotation_enriched_tot <- enrichr(genes, list_dbs[[sel]]) %>%
@@ -82,5 +85,5 @@ for(run in names(list_res_tot)){
 
     ggsave(plot = p,paste0("../../out/R45_pixi_renv/plot/07_enrichR_",run,"_",sel,".pdf"),
            width = 7,height = ifelse(sel == "full",15,7))
-  }
-}
+  })
+})
